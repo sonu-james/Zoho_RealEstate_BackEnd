@@ -1,6 +1,7 @@
 const Lead =
 require("../models/Lead");
 
+
 exports.createLead =
 async(req,res)=>{
 
@@ -12,14 +13,23 @@ async(req,res)=>{
  );
 
  res.status(201)
- .json(lead);
+ .json({
+
+ success:true,
+
+ lead
+
+ });
 
  }
  catch(error){
 
  res.status(500)
  .json({
-   message:error.message
+
+ message:
+ error.message
+
  });
 
  }

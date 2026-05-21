@@ -4,15 +4,25 @@ require("express");
 const router =
 express.Router();
 
+const {
+
+createLead
+
+}=require(
+
+"../controllers/leadController"
+
+);
+
+
 router.post(
+
 "/create",
-(req,res)=>{
 
-res.json({
-success:true
-});
+createLead
 
-});
+);
 
-module.exports=
+
+module.exports =
 router;

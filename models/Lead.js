@@ -1,29 +1,39 @@
 const mongoose =
 require("mongoose");
 
-const schema =
+const leadSchema =
 new mongoose.Schema({
 
- name:String,
+ name:{
+   type:String,
+   required:true
+ },
 
- email:String,
+ email:{
+   type:String,
+   required:true
+ },
 
- phone:String,
+ phone:{
+   type:String
+ },
 
- property:String,
+ property:{
+   type:String
+ },
 
  status:{
-
- type:String,
-
- default:"new"
-
+   type:String,
+   default:"new"
  }
 
+},
+{
+ timestamps:true
 });
 
 module.exports =
 mongoose.model(
 "Lead",
-schema
+leadSchema
 );
