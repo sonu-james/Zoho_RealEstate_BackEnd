@@ -4,16 +4,26 @@ require("express");
 const router =
 express.Router();
 
+
 const {
 
-createLead
+createLead,
 
-}=require(
+getLeads
+
+}
+
+=
+
+require(
 
 "../controllers/leadController"
 
 );
 
+
+
+// CREATE LEAD
 
 router.post(
 
@@ -22,6 +32,19 @@ router.post(
 createLead
 
 );
+
+
+
+// GET LEADS
+
+router.get(
+
+"/",
+
+getLeads
+
+);
+
 
 
 module.exports =
