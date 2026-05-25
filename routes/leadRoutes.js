@@ -1,51 +1,11 @@
-const express =
-require("express");
+const express = require("express");
+const router = express.Router();
 
-const router =
-express.Router();
-
-
-const {
-
-createLead,
-
-getLeads
-
-}
-
-=
-
-require(
-
-"../controllers/leadController"
-
-);
-
-
+const { createLead, getLeads } = require("../controllers/leadController");
 
 // CREATE LEAD
-
-router.post(
-
-"/create",
-
-createLead
-
-);
-
-
-
+router.post("/create", createLead);
 // GET LEADS
+router.get("/", getLeads);
 
-router.get(
-
-"/",
-
-getLeads
-
-);
-
-
-
-module.exports =
-router;
+module.exports = router;
