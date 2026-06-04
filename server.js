@@ -26,6 +26,15 @@ app.use(
 leadRoutes
 );
 
+
+const zohoRoutes =
+require("./routes/zohoRoutes");
+
+app.use(
+"/api/zoho",
+zohoRoutes
+);
+
 app.get("/", (req,res)=>{
 
  res.send("API Running");
