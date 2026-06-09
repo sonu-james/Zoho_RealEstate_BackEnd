@@ -1,6 +1,8 @@
 const axios = require("axios");
 
 const getAccessToken = async () => {
+  console.log("CLIENT ID:", process.env.ZOHO_CLIENT_ID);
+  console.log("REFRESH TOKEN:", process.env.ZOHO_REFRESH_TOKEN);
 
   const response = await axios.post(
     "https://accounts.zoho.in/oauth/v2/token",
@@ -22,6 +24,9 @@ const getAccessToken = async () => {
     }
   );
 
+  console.log("TOKEN RESPONSE:");
+  console.log(response.data);
+
   return response.data.access_token;
 };
 
@@ -29,7 +34,7 @@ const createZohoLead = async (leadData) => {
 
   const accessToken =
     await getAccessToken();
-
+console.log("ACCESS TOKEN =", accessToken);
   const response =
     await axios.post(
 

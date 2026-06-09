@@ -21,11 +21,24 @@ new mongoose.Schema({
  property:{
    type:String
  },
+  message: {
+      type: String,
+      trim: true,
+    },
 
  status:{
    type:String,
-   default:"new"
+   default:"new",
+   enum: [
+    "new",
+    "contacted",
+    "qualified",
+    "site_visit",
+    "closed",
+    "lost"
+  ]
  }
+
 
 },
 {
